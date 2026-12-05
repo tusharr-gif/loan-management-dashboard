@@ -11,11 +11,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PageHeader, StatusBadge } from "@/components/app-shell";
+import { EmiScorePill, resolveEmiCreditScore } from "@/components/emi-score-card";
 import { useLoanStore } from "@/components/loan-store";
 import { calcEmi, inr, inrShort, outstanding, type LoanType } from "@/lib/loan-data";
 
 export const Route = createFileRoute("/loans")({
-  head: () => ({ meta: [{ title: "Loans — Suvidha Finance" }] }),
+  head: () => ({ meta: [{ title: "Loans — Recover-IQ" }] }),
   component: Loans,
 });
 
@@ -23,7 +24,7 @@ const TYPES: LoanType[] = ["Home", "Personal", "Business", "Vehicle", "Gold"];
 const FILTERS = ["All", "Pending", "Active", "Overdue", "Closed"] as const;
 
 function Loans() {
-  const { loans, customers, addLoan, setStatus } = useLoanStore();
+  const { loans, customers, cases, addLoan, setStatus } = useLoanStore();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ customerId: "", type: "Personal" as LoanType, amount: "500000", rate: "11", tenure: "36" });
@@ -82,10 +83,13 @@ function Loans() {
       <Card className="overflow-x-auto">
         <Table>
           <TableHeader>
-            <TableRow><TableHead>Loan</TableHead><TableHead>Customer</TableHead><TableHead className="text-right">Amount</TableHead><TableHead className="text-right">Rate</TableHead><TableHead className="text-right">EMI</TableHead><TableHead className="w-44">Repayment</TableHead><TableHead className="text-right">Outstanding</TableHead><TableHead>Status</TableHead><TableHead /></TableRow>
+            <TableRow><TableHead>Loan</TableHead><TableHead>Customer</TableHead><TableHead className="text-right">Amount</TableHead><TableHead className="text-right">Rate</TableHead><TableHead className="text-right">EMI</TableHead><TableHead className="w-44">Repayment</TableHead><TableHead>EMI Credit Score</TableHead><TableHead className="text-right">Outstanding</TableHead><TableHead>Status</TableHead><TableHead /></TableRow>
           </TableHeader>
           <TableBody>
-            {rows.map((l) => (
+            {rows.map((l) => {
+              const cust = customers.find((c) => c.id === l.customerId);
+              const emiScore = cust ? resolveEmiCreditScore({ customer: cust, loan: l, loans, cases }) : undefined;
+              return (
               <TableRow key={l.id}>
                 <TableCell><p className="font-medium">{l.id}</p><p className="text-xs text-muted-foreground">{l.type} · {l.startDate}</p></TableCell>
                 <TableCell>{name(l.customerId)}</TableCell>
@@ -95,6 +99,9 @@ function Loans() {
                 <TableCell>
                   <Progress value={(l.paidEmis / l.tenure) * 100} className="h-1.5" />
                   <p className="mt-1 text-xs text-muted-foreground">{l.paidEmis} / {l.tenure} EMIs</p>
+                </TableCell>
+                <TableCell>
+                  {emiScore ? <EmiScorePill score={emiScore.score} factors={emiScore.factors} sourceLabel={emiScore.sourceLabel} /> : "—"}
                 </TableCell>
                 <TableCell className="text-right font-medium">{l.status === "Pending" ? "—" : inrShort(outstanding(l))}</TableCell>
                 <TableCell><StatusBadge status={l.status} /></TableCell>
@@ -107,8 +114,9 @@ function Loans() {
                   )}
                 </TableCell>
               </TableRow>
-            ))}
-            {rows.length === 0 && <TableRow><TableCell colSpan={9} className="py-10 text-center text-muted-foreground">No loans in this category.</TableCell></TableRow>}
+              );
+            })}
+            {rows.length === 0 && <TableRow><TableCell colSpan={10} className="py-10 text-center text-muted-foreground">No loans in this category.</TableCell></TableRow>}
           </TableBody>
         </Table>
       </Card>

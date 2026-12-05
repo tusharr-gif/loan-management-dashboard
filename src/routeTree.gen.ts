@@ -10,8 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BorrowerRouteImport } from './routes/borrower'
+import { Route as CasesRouteImport } from './routes/cases'
 import { Route as CollectionsRouteImport } from './routes/collections'
+import { Route as ComplianceRouteImport } from './routes/compliance'
 import { Route as CustomersRouteImport } from './routes/customers'
+import { Route as FieldAgentRouteImport } from './routes/field-agent'
 import { Route as LoansRouteImport } from './routes/loans'
 
 const IndexRoute = IndexRouteImport.update({
@@ -19,14 +23,34 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BorrowerRoute = BorrowerRouteImport.update({
+  id: '/borrower',
+  path: '/borrower',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CasesRoute = CasesRouteImport.update({
+  id: '/cases',
+  path: '/cases',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CollectionsRoute = CollectionsRouteImport.update({
   id: '/collections',
   path: '/collections',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComplianceRoute = ComplianceRouteImport.update({
+  id: '/compliance',
+  path: '/compliance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CustomersRoute = CustomersRouteImport.update({
   id: '/customers',
   path: '/customers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FieldAgentRoute = FieldAgentRouteImport.update({
+  id: '/field-agent',
+  path: '/field-agent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoansRoute = LoansRouteImport.update({
@@ -37,35 +61,76 @@ const LoansRoute = LoansRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/borrower': typeof BorrowerRoute
+  '/cases': typeof CasesRoute
   '/collections': typeof CollectionsRoute
+  '/compliance': typeof ComplianceRoute
   '/customers': typeof CustomersRoute
+  '/field-agent': typeof FieldAgentRoute
   '/loans': typeof LoansRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/borrower': typeof BorrowerRoute
+  '/cases': typeof CasesRoute
   '/collections': typeof CollectionsRoute
+  '/compliance': typeof ComplianceRoute
   '/customers': typeof CustomersRoute
+  '/field-agent': typeof FieldAgentRoute
   '/loans': typeof LoansRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/borrower': typeof BorrowerRoute
+  '/cases': typeof CasesRoute
   '/collections': typeof CollectionsRoute
+  '/compliance': typeof ComplianceRoute
   '/customers': typeof CustomersRoute
+  '/field-agent': typeof FieldAgentRoute
   '/loans': typeof LoansRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/collections' | '/customers' | '/loans'
+  fullPaths:
+    | '/'
+    | '/borrower'
+    | '/cases'
+    | '/collections'
+    | '/compliance'
+    | '/customers'
+    | '/field-agent'
+    | '/loans'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/collections' | '/customers' | '/loans'
-  id: '__root__' | '/' | '/collections' | '/customers' | '/loans'
+  to:
+    | '/'
+    | '/borrower'
+    | '/cases'
+    | '/collections'
+    | '/compliance'
+    | '/customers'
+    | '/field-agent'
+    | '/loans'
+  id:
+    | '__root__'
+    | '/'
+    | '/borrower'
+    | '/cases'
+    | '/collections'
+    | '/compliance'
+    | '/customers'
+    | '/field-agent'
+    | '/loans'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BorrowerRoute: typeof BorrowerRoute
+  CasesRoute: typeof CasesRoute
   CollectionsRoute: typeof CollectionsRoute
+  ComplianceRoute: typeof ComplianceRoute
   CustomersRoute: typeof CustomersRoute
+  FieldAgentRoute: typeof FieldAgentRoute
   LoansRoute: typeof LoansRoute
 }
 
@@ -78,6 +143,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/borrower': {
+      id: '/borrower'
+      path: '/borrower'
+      fullPath: '/borrower'
+      preLoaderRoute: typeof BorrowerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cases': {
+      id: '/cases'
+      path: '/cases'
+      fullPath: '/cases'
+      preLoaderRoute: typeof CasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/collections': {
       id: '/collections'
       path: '/collections'
@@ -85,11 +164,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compliance': {
+      id: '/compliance'
+      path: '/compliance'
+      fullPath: '/compliance'
+      preLoaderRoute: typeof ComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/customers': {
       id: '/customers'
       path: '/customers'
       fullPath: '/customers'
       preLoaderRoute: typeof CustomersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/field-agent': {
+      id: '/field-agent'
+      path: '/field-agent'
+      fullPath: '/field-agent'
+      preLoaderRoute: typeof FieldAgentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/loans': {
@@ -104,8 +197,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BorrowerRoute: BorrowerRoute,
+  CasesRoute: CasesRoute,
   CollectionsRoute: CollectionsRoute,
+  ComplianceRoute: ComplianceRoute,
   CustomersRoute: CustomersRoute,
+  FieldAgentRoute: FieldAgentRoute,
   LoansRoute: LoansRoute,
 }
 export const routeTree = rootRouteImport

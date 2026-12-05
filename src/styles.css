@@ -65,8 +65,8 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -78,42 +78,48 @@
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.975 0.006 85);
-  --foreground: oklch(0.22 0.04 255);
+  --radius: 0.75rem;
+  /* Ice-Blue / Crisp White Canvas matching reference UI */
+  --background: oklch(0.975 0.012 248);
+  --foreground: oklch(0.18 0.035 258);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.04 255);
+  --card-foreground: oklch(0.18 0.035 258);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.04 255);
-  --primary: oklch(0.3 0.07 255);
-  --primary-foreground: oklch(0.98 0.005 85);
-  --secondary: oklch(0.94 0.012 85);
-  --secondary-foreground: oklch(0.3 0.07 255);
-  --muted: oklch(0.95 0.008 85);
-  --muted-foreground: oklch(0.5 0.03 255);
-  --accent: oklch(0.93 0.03 80);
-  --accent-foreground: oklch(0.3 0.07 255);
-  --destructive: oklch(0.55 0.2 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  --success: oklch(0.52 0.12 160);
-  --warning: oklch(0.78 0.14 75);
-  --warning-foreground: oklch(0.45 0.1 60);
-  --border: oklch(0.9 0.012 85);
-  --input: oklch(0.88 0.012 85);
-  --ring: oklch(0.55 0.08 255);
-  --chart-1: oklch(0.3 0.07 255);
-  --chart-2: oklch(0.72 0.12 75);
-  --chart-3: oklch(0.52 0.12 160);
-  --chart-4: oklch(0.55 0.2 27);
-  --chart-5: oklch(0.6 0.05 255);
-  --sidebar: oklch(0.22 0.05 255);
-  --sidebar-foreground: oklch(0.96 0.008 85);
-  --sidebar-primary: oklch(0.76 0.12 78);
-  --sidebar-primary-foreground: oklch(0.22 0.05 255);
-  --sidebar-accent: oklch(0.29 0.055 255);
-  --sidebar-accent-foreground: oklch(0.96 0.008 85);
+  --popover-foreground: oklch(0.18 0.035 258);
+  /* Electric Cobalt / Royal Blue Primary */
+  --primary: oklch(0.54 0.21 258);
+  --primary-foreground: oklch(0.99 0 0);
+  /* Soft Sky Blue Secondary & Accent */
+  --secondary: oklch(0.945 0.028 242);
+  --secondary-foreground: oklch(0.24 0.06 258);
+  --muted: oklch(0.96 0.016 245);
+  --muted-foreground: oklch(0.49 0.03 255);
+  --accent: oklch(0.93 0.04 240);
+  --accent-foreground: oklch(0.22 0.06 258);
+  /* Semantic States */
+  --destructive: oklch(0.57 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.58 0.16 155);
+  --warning: oklch(0.78 0.16 78);
+  --warning-foreground: oklch(0.38 0.09 55);
+  --border: oklch(0.91 0.018 245);
+  --input: oklch(0.89 0.02 245);
+  --ring: oklch(0.56 0.20 258);
+  /* Charts */
+  --chart-1: oklch(0.56 0.20 258);
+  --chart-2: oklch(0.66 0.16 225);
+  --chart-3: oklch(0.60 0.17 155);
+  --chart-4: oklch(0.78 0.16 78);
+  --chart-5: oklch(0.57 0.22 25);
+  /* Midnight Navy Sidebar + Vibrant Blue Active Pill */
+  --sidebar: oklch(0.155 0.042 258);
+  --sidebar-foreground: oklch(0.96 0.008 248);
+  --sidebar-primary: oklch(0.56 0.21 258);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.54 0.21 258);
+  --sidebar-accent-foreground: oklch(1 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.76 0.12 78);
+  --sidebar-ring: oklch(0.62 0.19 245);
 }
 
 .dark {

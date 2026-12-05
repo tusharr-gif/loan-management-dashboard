@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { z } from "zod";
+import * as z from "zod";
 import { Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -9,11 +9,13 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PageHeader } from "@/components/app-shell";
+import { EmiScorePill, resolveEmiCreditScore } from "@/components/emi-score-card";
 import { useLoanStore } from "@/components/loan-store";
 import { inr, inrShort, outstanding } from "@/lib/loan-data";
+import { maskPii } from "@/lib/recovery-engine";
 
 export const Route = createFileRoute("/customers")({
-  head: () => ({ meta: [{ title: "Customers — Suvidha Finance" }] }),
+  head: () => ({ meta: [{ title: "Customers — Recover-IQ" }] }),
   component: Customers,
 });
 
@@ -30,7 +32,7 @@ const schema = z.object({
 const scoreTone = (s: number) => (s >= 750 ? "text-success" : s >= 680 ? "text-warning-foreground" : "text-destructive");
 
 function Customers() {
-  const { customers, loans, addCustomer } = useLoanStore();
+  const { customers, loans, cases, addCustomer, role, unmaskPii } = useLoanStore();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -84,25 +86,29 @@ function Customers() {
       <Card className="overflow-x-auto">
         <Table>
           <TableHeader>
-            <TableRow><TableHead>Customer</TableHead><TableHead>Contact</TableHead><TableHead>PAN</TableHead><TableHead className="text-right">Income / mo</TableHead><TableHead className="text-right">CIBIL</TableHead><TableHead className="text-right">Loans</TableHead><TableHead className="text-right">Outstanding</TableHead></TableRow>
+            <TableRow><TableHead>Customer</TableHead><TableHead>Contact</TableHead><TableHead>PAN</TableHead><TableHead className="text-right">Income / mo</TableHead><TableHead className="text-right">CIBIL</TableHead><TableHead>EMI Credit Score</TableHead><TableHead className="text-right">Loans</TableHead><TableHead className="text-right">Outstanding</TableHead></TableRow>
           </TableHeader>
           <TableBody>
             {rows.map((c) => {
               const cl = loans.filter((l) => l.customerId === c.id);
               const due = cl.filter((l) => l.status === "Active" || l.status === "Overdue").reduce((s, l) => s + outstanding(l), 0);
+              const emiScore = resolveEmiCreditScore({ customer: c, loans, cases });
               return (
                 <TableRow key={c.id}>
                   <TableCell><p className="font-medium">{c.name}</p><p className="text-xs text-muted-foreground">{c.id} · {c.city}</p></TableCell>
-                  <TableCell className="text-sm"><p>{c.phone}</p><p className="text-xs text-muted-foreground">{c.email}</p></TableCell>
-                  <TableCell className="font-mono text-xs">{c.pan}</TableCell>
+                  <TableCell className="text-sm"><p>{maskPii(c.phone, "phone", role, unmaskPii)}</p><p className="text-xs text-muted-foreground">{maskPii(c.email, "email", role, unmaskPii)}</p></TableCell>
+                  <TableCell className="font-mono text-xs">{maskPii(c.pan, "pan", role, unmaskPii)}</TableCell>
                   <TableCell className="text-right">{inr(c.income)}</TableCell>
                   <TableCell className={`text-right font-semibold ${scoreTone(c.creditScore)}`}>{c.creditScore}</TableCell>
+                  <TableCell>
+                    <EmiScorePill score={emiScore.score} factors={emiScore.factors} sourceLabel={emiScore.sourceLabel} />
+                  </TableCell>
                   <TableCell className="text-right">{cl.length}</TableCell>
                   <TableCell className="text-right font-medium">{due ? inrShort(due) : "—"}</TableCell>
                 </TableRow>
               );
             })}
-            {rows.length === 0 && <TableRow><TableCell colSpan={7} className="py-10 text-center text-muted-foreground">No customers match your search.</TableCell></TableRow>}
+            {rows.length === 0 && <TableRow><TableCell colSpan={8} className="py-10 text-center text-muted-foreground">No customers match your search.</TableCell></TableRow>}
           </TableBody>
         </Table>
       </Card>
